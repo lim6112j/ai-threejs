@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#090d24" />
+    <meta name="description" content="Two procedural, animation-ready Three.js studies reconstructed from reference images: a space monster and a fruit-bowl monkey." />
+    <title>Little Orbit — Procedural 3D Studies</title>
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="scene" aria-label="Interactive 3D scene of a procedural space monster or monkey"></canvas>
+      <header class="masthead">
+        <a class="brand" href="./" aria-label="Little Orbit home"><span class="brand-mark">✦</span> LITTLE ORBIT</a>
+        <div class="header-actions">
+          <span class="edition">PROCEDURAL STUDIES · 001–002</span>
+          <button id="toggle-reference" class="reference-button" type="button" aria-haspopup="dialog">VIEW REFERENCES <span aria-hidden="true">↗</span></button>
+        </div>
+      </header>
+      <nav class="model-switcher" aria-label="Choose a 3D model">
+        <button class="model-tab is-active" type="button" data-model="monster" aria-pressed="true">Space monster</button>
+        <button class="model-tab" type="button" data-model="monkey" aria-pressed="false">Fruit bowl monkey</button>
+      </nav>
+      <main class="copy">
+        <p id="hero-eyebrow" class="eyebrow">FROM A LINE TO A WORLD</p>
+        <h1 id="hero-title">One eye.<br /><em>Infinite space.</em></h1>
+        <p id="hero-description" class="description">A curious little cosmic creature, rebuilt entirely with code. No models. No textures. Just geometry and imagination.</p>
+        <div class="actions">
+          <button id="reset-view" class="primary" type="button">Reset view <span aria-hidden="true">↗</span></button>
+          <button id="toggle-motion" class="icon-button" type="button" aria-pressed="false" title="Pause animation">Ⅱ</button>
+          <button id="toggle-wireframe" class="icon-button" type="button" aria-pressed="false" title="Toggle wireframe">◇</button>
+        </div>
+      </main>
+      <aside class="specimen-label" aria-label="Model details">
+        <span class="label-line"></span>
+        <p>SPECIMEN <strong id="specimen-id">OC–01</strong></p>
+        <p>HABITAT <strong id="specimen-habitat">LUNA MINOR</strong></p>
+        <p>DISPOSITION <strong id="specimen-disposition">MOSTLY FRIENDLY</strong></p>
+      </aside>
+      <footer class="footer">
+        <span><i class="status-dot"></i> LIVE THREE.JS</span>
+        <span class="drag-hint">DRAG TO ORBIT <b>·</b> SCROLL TO EXPLORE</span>
+        <span>BUILT FROM REFERENCE IMAGES</span>
+      </footer>
+      <div id="loading" class="loading"><span>✦</span> Assembling a small universe…</div>
+      <div id="error" class="error" hidden></div>
+    </div>
+    <dialog id="reference-dialog" class="reference-dialog" aria-labelledby="reference-title">
+      <div class="reference-panel">
+        <header class="reference-header">
+          <div>
+            <p class="reference-kicker">REFERENCE LIBRARY</p>
+            <h2 id="reference-title">The original linework.</h2>
+          </div>
+          <button id="close-reference" class="reference-close" type="button" aria-label="Close reference images">×</button>
+        </header>
+        <div class="reference-image-wrap">
+          <img id="reference-image" src="/reference/space-monster.jpg" alt="Original black-and-white illustration of a one-eyed space monster with horns, tentacles, planets, and a UFO on the moon" />
+        </div>
+        <div class="reference-navigation">
+          <div class="reference-thumbnails" role="group" aria-label="Choose a reference image">
+            <button class="reference-thumbnail is-active" type="button" data-reference-index="0" aria-pressed="true">
+              <img src="/reference/space-monster.jpg" alt="" />
+              <span>Space monster</span>
+            </button>
+            <button class="reference-thumbnail" type="button" data-reference-index="1" aria-pressed="false">
+              <img src="/reference/monkey-fruit-bowl.jpg" alt="" />
+              <span>Fruit bowl monkey</span>
+            </button>
+          </div>
+          <span id="reference-count" class="reference-count" aria-live="polite">01 / 02</span>
+        </div>
+        <p id="reference-caption" class="reference-caption">One view was the starting point. Everything in the 3D scene is reconstructed procedurally from geometry.</p>
+      </div>
+    </dialog>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
